@@ -1,0 +1,25 @@
+{
+  "name": "snapshot-testing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:update": "jest --updateSnapshot"
+  },
+  "dependencies": { "react": "^18.3.0", "react-dom": "^18.3.0" },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.12",
+    "ts-jest": "^29.2.2",
+    "typescript": "^5",
+    "@types/react": "^18",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/jest-dom": "^6.4.6",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "jsdom",
+    "setupFilesAfterFramework": ["@testing-library/jest-dom"]
+  }
+}
