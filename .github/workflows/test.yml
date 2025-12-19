@@ -1,0 +1,28 @@
+name: Snapshot Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - name: Run snapshot tests (CI mode)
+        run: CI=true npm test
+      - name: Check for uncommitted snapshot changes
+        run: |
+          if git diff --quiet --exit-code; then
+            echo "No unexpected snapshot changes"
+          else
+            echo "Snapshots changed unexpectedly. Run npm test -- -u locally and commit."
+            git diff
+            exit 1
+          fi
